@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Huraima Salman - Portfolio</title>
+    <!-- Simple Meta Tag for responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Internal CSS for soft, light theme -->
+    <style>
+        /* Define a modern Blue/Cyan color palette (Light Theme) */
+        :root {
+            --primary-color: #007bff; /* Vibrant Blue for accents/headers */
+            --secondary-color: #00c0c0; /* Bright Cyan for hovers/highlights */
+            --background-color: #f7f9fc; /* Very subtle cool white background */
+            --text-color: #343a40; /* Dark Grey for readability */
+            --nav-bg: #ffffff;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.08); /* Stronger, softer shadow */
+            --border-light: #e9ecef;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            /* Updated background: Soft white with a clean, subtle gradient for depth */
+            background-image: linear-gradient(135deg, #ffffff 0%, #f0f2f5 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth; /* Enable smooth scrolling to sections */
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            background-color: var(--nav-bg);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky; /* Sticky navigation */
+            top: 0;
+            z-index: 500;
+        }
+
+        nav .logo {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 5px 15px;
+            font-weight: 500;
+            transition: color 0.3s ease, background-color 0.3s;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            color: var(--nav-bg);
+            background-color: var(--secondary-color);
+        }
+
+        /* Main Content Layout - Centered Column Layout */
+        .container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .profile-image-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%; /* Circular image */
+            overflow: hidden;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+        }
+
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        
+        .card h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 8px;
+            margin-top: 30px;
+            color: var(--text-color);
+            font-size: 1.8em;
+            text-align: left; 
+            margin-bottom: 25px;
+        }
+        
+        /* Skills List Styling for Clickable Items (from about.html) */
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            text-align: left;
+        }
+
+        .skill-item {
+            margin-bottom: 10px;
+        }
+
+        .skill-button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            padding: 15px 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        .skill-button:hover {
+            background-color: var(--primary-color);
+            color: var(--nav-bg);
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+        }
+        
+        /* Projects List Styling (from projects.html) */
+        .project-item {
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 20px;
+            margin-bottom: 25px;
+            background-color: var(--background-color); 
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .project-item h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+            font-size: 1.3em;
+        }
+        
+        /* Contact Details Styling (from projects.html) */
+        .contact-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contact-list li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-list .icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: var(--secondary-color);
+        }
+
+        .contact-list a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-list a:hover {
+            color: var(--text-color);
+            text-decoration: underline;
+        }
+
+        /* Modal Styling (from about.html) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px); 
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+            border: 3px solid var(--primary-color);
+        }
+        
+        .modal-content h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8em; 
+            font-weight: 300; 
+            color: var(--text-color);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0 5px;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--secondary-color);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive Text */
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .card { padding: 30px 20px; }
+            .modal-content { padding: 20px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <!-- Updated links to point to sections within this single page -->
+        <a href="#profile-section" class="logo">Huraima Salman Portfolio</a>
+        <div>
+            <a href="#profile-section">/PROFILE</a>
+            <a href="#projects-section">/PROJECTS_CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <h1>Welcome to My Portfolio</h1>
+        
+        <!-- ============================================== -->
+        <!-- 1. PROFILE & INTRODUCTION SECTION (from about.html) -->
+        <!-- ============================================== -->
+        <section class="card" id="profile-section">
+            <div class="profile-image-container">
+                <image src="portfolio.jpeg" alt="Huraima Salman Profile Picture">
+            </div>
+            
+            <h2 style="text-align: center; border-bottom: none; margin-top: 0;">Hello, I'm Huraima Salman</h2>
+            
+            <p style="font-size: 1.1em; margin-bottom: 0; color: var(--text-color);">
+                I am a first-semester Computer Science student focused on developing robust problem-solving skills and mastering programming fundamentals. This portfolio serves as a live demonstration of my foundational knowledge in core languages and my commitment to structured development.
+            </p>
+        </section>
+
+
+        <!-- 2. INTERACTIVE SKILLS SECTION (from about.html) -->
+        <section class="card">o
+            <h2>Core Skills (Click for Details)</h2>
+            <ul class="skills-list">
+                
+                <li class="skill-item">
+                    <div class="skill-button" data-skill="cpp">
+                        C++: Object-Oriented Fundamentals
+                        <span style="color: var(--primary-color); transition: color 0.3s ease;">&#x2192;</span>
+                    </div>
+                </li>
+
+                <li class="skill-item">
+                    <div class="skill-button" data-skill="c">
+                        C: Low-Level System Basics
+                        <span style="color: var(--primary-color); transition: color 0.3s ease;">&#x2192;</span>
+                    </div>
+                </li>
+
+                <li class="skill-item">
+                    <div class="skill-button" data-skill="html">
+                        HTML: Structural Web Markup
+                        <span style="color: var(--primary-color); transition: color 0.3s ease;">&#x2192;</span>
+                    </div>
+                </li>
+
+                <li class="skill-item">
+                    <div class="skill-button" data-skill="sql">
+                        Learning SQL: Database Querying
+                        <span style="color: var(--primary-color); transition: color 0.3s ease;">&#x2192;</span>
+                    </div>
+                </li>
+
+                <li class="skill-item">
+                    <div class="skill-button" data-skill="problem_solving">
+                        Problem Solving & Logic: Algorithmic Thinking
+                        <span style="color: var(--primary-color); transition: color 0.3s ease;">&#x2192;</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. PROJECTS & CONTACT SECTION (from projects.html) -->
+        <!-- ============================================== -->
+        <section id="projects-section">
+            
+            <!-- Projects Section -->
+            <div class="card">
+                <h2>Development History</h2>
+                
+                <div class="project-item">
+                    <h3>Scratch Game: Logic Introduction</h3>
+                    <p>
+                        A foundational game project developed using the visual programming language Scratch. This provided essential experience with core logic constructs like event listeners, loops, and conditional statements.
+                    </p>
+                </div>
+
+                <div class="project-item">
+                    <h3>Library Management System: C++ Console Utility</h3>
+                    <p>
+                        A command-line application built with C++ demonstrating object-oriented concepts for managing book and user records. This project implemented file I/O for persistent data storage.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="card">
+                <h2>Connection Details</h2>
+                <ul class="contact-list">
+                    <li>
+                        <span class="icon">📧</span>
+                        <strong>Email:</strong> 
+                        <a href="mailto:huraimamirza0@gmail.com">huraimamirza0@gmail.com</a>
+                    </li>
+                    <li>
+                        <span class="icon">💻</span>
+                        <strong>GitHub:</strong> 
+                        <a href="https://github.com/huraimasalman" target="_blank">huraima salman</a>
+                    </li>
+                    <li>
+                        <span class="icon">🔗</span>
+                        <strong>LinkedIn:</strong> 
+                        <a href="#" target="_blank">huraima mirza</a> 
+                    </li>
+                </ul>
+            </div>
+            
+        </section>
+
+    </div>
+    
+    <!-- MODAL POPUP STRUCTURE (Hidden by Default) -->
+    <div class="modal-overlay" id="skill-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal-button">&times;</button>
+            <h3 id="modal-title"></h3>
+            <div id="modal-details"></div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript for Modal Functionality -->
+    <script>
+        // Define skill details
+        const skillDetails = {
+            cpp: {
+                title: "C++: Object-Oriented Fundamentals",
+                description: "Focus: Foundational programming, console applications, and understanding core Object-Oriented Programming (OOP) concepts like classes and objects. I am building proficiency in control structures (loops, conditionals) for developing complex software logic."
+            },
+            c: {
+                title: "C: Low-Level System Basics",
+                description: "Focus: Core concepts like manual memory management, pointers, and arrays. Mastering C is vital for a strong understanding of system functionality, memory allocation, and efficient resource handling."
+            },
+            html: {
+                title: "HTML: Structural Web Markup",
+                description: "Focus: Structuring web content using semantic markup, creating navigation menus, and integrating basic styles. This skill demonstrates my ability to organize content effectively for the browser and ensure accessibility."
+            },
+            sql: {
+                title: "Learning SQL: Database Querying",
+                description: "Focus: Actively developing proficiency in fundamental CRUD (Create, Read, Update, Delete) operations using SQL. I am learning to effectively query and manage relational data to support future data-driven applications."
+            },
+            problem_solving: {
+                title: "Problem Solving & Logic: Algorithmic Thinking",
+                description: "Focus: Applying systematic and algorithmic thinking to break down complex challenges into manageable, efficient steps. This forms the cornerstone of my development approach, ensuring code is both functional and optimized."
+            }
+        };
+
+        const modal = document.getElementById('skill-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDetails = document.getElementById('modal-details');
+        const closeButton = document.getElementById('close-modal-button');
+        const skillButtons = document.querySelectorAll('.skill-button');
+
+        // Function to open the modal
+        function openModal(skillKey) {
+            const detail = skillDetails[skillKey];
+            if (detail) {
+                modalTitle.textContent = detail.title;
+                modalDetails.innerHTML = `<p>${detail.description}</p>`;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore background scrolling
+        }
+
+        // Event Listeners for skill buttons
+        skillButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const skillKey = button.getAttribute('data-skill');
+                openModal(skillKey);
+            });
+        });
+
+        // Event Listeners for closing the modal
+        closeButton.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            // Close modal if the click is on the overlay itself, not the content
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+    </script>
+
+</body>
+</html>
